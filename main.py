@@ -168,11 +168,9 @@ class Account:
         if response.text.__contains__("session_key"):
             self.registered += 1
 
-             
-            OUTPUT_FILE.open("a", encoding="utf-8").write(f"{self.device[0]}:{self.device[1]}:{email}:{password}:{session_id}\n")
-            print(f"[ {self.registered} ] Registered Account | [Device ID: {self.device[0]} Install ID:{self.device[1]} Email: {email} Password: {password} Session ID: {session_id}]")
+            print(f"[ {self.registered} ] Resposta de sucesso recebida")
         else:
-            print(response.json())
+            print(f"Falha na solicitacao (HTTP {response.status_code})")
 
 
     def register(self) -> None:
